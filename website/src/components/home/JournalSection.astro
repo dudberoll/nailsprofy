@@ -1,0 +1,33 @@
+---
+interface JournalCard {
+	title: string;
+	date: string;
+	text: string;
+}
+
+interface Props {
+	cards: JournalCard[];
+}
+
+const { cards } = Astro.props;
+---
+
+<section class="journal-section" aria-labelledby="journal-title">
+	<div class="journal-head">
+		<div class="section-heading">
+			<h2 id="journal-title">Коротко об уходе и трендах</h2>
+		</div>
+		<a href="/services">К услугам</a>
+	</div>
+	<div class="journal-grid">
+		{
+			cards.map((card) => (
+				<article>
+					<p>{card.date}</p>
+					<h3>{card.title}</h3>
+					<span>{card.text}</span>
+				</article>
+			))
+		}
+	</div>
+</section>

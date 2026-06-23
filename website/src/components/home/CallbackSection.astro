@@ -1,0 +1,32 @@
+---
+interface Props {
+	bookingUrl: string;
+}
+
+const { bookingUrl } = Astro.props;
+---
+
+<section class="callback-section" aria-labelledby="callback-title">
+	<div>
+		<h2 id="callback-title">Оставьте заявку для обратной связи</h2>
+		<p>
+			Мы свяжемся с вами в течение 15 минут, поможем подобрать услугу и удобное время
+		</p>
+	</div>
+	<div class="callback-form" role="group" aria-label="Переход к онлайн-записи">
+		<label>
+			<input type="text" name="name" placeholder="Введите имя" autocomplete="name" aria-label="Имя" />
+		</label>
+		<label>
+			<input type="tel" name="phone" placeholder="Введите телефон" autocomplete="tel" aria-label="Телефон" />
+		</label>
+		<a
+			class="callback-booking shader-booking-button"
+			href={bookingUrl}
+			target="_blank"
+			rel="noopener noreferrer"
+		>
+			Оставить заявку
+		</a>
+	</div>
+</section>

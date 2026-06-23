@@ -1,0 +1,28 @@
+---
+interface Props {
+	phoneHref: string;
+}
+
+const { phoneHref } = Astro.props;
+---
+
+<section class="promo-grid" aria-label="Специальные предложения">
+	<article class="promo-card promo-card--wide">
+		<div>
+			<h2>Маникюр и педикюр в один день</h2>
+			<p>
+				Соберём удобное окно и подберём мастеров так, чтобы уход занял меньше
+				времени без ощущения спешки.
+			</p>
+		</div>
+		<a class="shader-booking-button" href={phoneHref}>Позвонить и записаться</a>
+	</article>
+
+	<article class="promo-card promo-card--gift">
+		<div>
+			<h2>Сертификат на уход</h2>
+			<p>Тёплый способ подарить близкому человеку время для себя.</p>
+		</div>
+		<a href="/services">Выбрать услугу</a>
+	</article>
+</section>

@@ -1,0 +1,2 @@
+"""NailsProfi public-data scraper."""
+

@@ -1,0 +1,879 @@
+---
+import SiteHeader from "../components/SiteHeader.astro";
+import "../styles/global.css";
+
+const categories = ["Ногти", "Волосы", "Брови", "Ресницы", "Уход", "Тренды", "Салон"];
+
+const featuredArticles = [
+	{
+		id: "spring-hair-detox",
+		category: "Уход",
+		title: "Весенний детокс для волос и кожи головы",
+		text: "Как мягко очистить, восстановить баланс и вернуть волосам лёгкость и блеск.",
+		readingTime: "4 минуты",
+		body: [
+			"После зимы волосам часто не хватает лёгкости: укладки держатся хуже, прикорневой объём пропадает быстрее, а кожа головы реагирует на смену сезона сухостью или жирностью.",
+			"Мягкий детокс не должен быть агрессивным очищением. Лучше начать с бережного пилинга кожи головы, затем подобрать уход по длине: увлажнение для сухих участков, питание для ослабленных кончиков и лёгкую термозащиту перед укладкой.",
+			"В салоне мастер оценивает состояние кожи головы и волос по зонам, поэтому процедура получается точнее домашнего ухода. После неё проще поддерживать свежесть и блеск между визитами.",
+		],
+		tips: ["Не используйте глубокое очищение чаще, чем нужно.", "После процедуры добавьте мягкий несмываемый уход.", "Если есть чувствительность кожи головы, предупредите мастера до начала."],
+	},
+	{
+		id: "daily-nude-manicure",
+		category: "Ногти",
+		title: "Нюдовый маникюр: идеи на каждый день",
+		text: "Нежные оттенки и формы, которые выглядят аккуратно без лишней декоративности.",
+		readingTime: "3 минуты",
+		body: [
+			"Нюдовый маникюр работает не за счёт незаметности, а за счёт точного оттенка. Молочный, пудровый, розово-бежевый или полупрозрачный тон по-разному смотрятся на разной коже.",
+			"Форма тоже важна: короткий мягкий квадрат выглядит собранно, овал визуально вытягивает пальцы, а миндаль добавляет более женственный силуэт. Если хочется детали, лучше выбрать тонкую линию, микрофренч или один спокойный акцент.",
+			"Такой маникюр удобно носить каждый день: он сочетается с украшениями, рабочими образами и вечерними выходами без ощущения перегруза.",
+		],
+		tips: ["Смотрите оттенок при дневном и тёплом свете.", "Для короткой длины выбирайте мягкие полупрозрачные тона.", "Если ногтевая пластина неровная, попросите выравнивание."],
+	},
+	{
+		id: "natural-brow-shape",
+		category: "Брови",
+		title: "Форма, которая открывает взгляд",
+		text: "Как подобрать мягкую коррекцию под черты лица и сохранить естественность.",
+		readingTime: "3 минуты",
+		body: [
+			"Хорошая форма бровей не должна спорить с лицом. Она поддерживает естественную линию роста, смягчает выражение и помогает взгляду выглядеть более открытым.",
+			"Мастер смотрит на посадку глаз, ширину переносицы, высоту лба и природную густоту. Иногда достаточно убрать лишние волоски снизу и слегка тонировать пробелы, чтобы лицо выглядело ухоженнее.",
+			"Главный ориентир — не трендовая геометрия, а баланс. Мягкая коррекция обычно стареет медленнее и проще отрастает, если позже захочется изменить форму.",
+		],
+		tips: ["Не выщипывайте брови перед визитом.", "Возьмите фото формы, которая вам нравится.", "После окрашивания первые сутки не трите зону бровей."],
+	},
+];
+
+const articles = [
+	{
+		id: "long-lasting-manicure",
+		category: "Ногти",
+		title: "Что делать, чтобы маникюр выглядел аккуратно дольше",
+		text: "Простые правила ухода, которые помогают сохранить покрытие до следующего визита.",
+		readingTime: "4 минуты",
+		body: [
+			"Стойкость маникюра зависит не только от покрытия. В первые сутки лучше избегать долгого контакта с горячей водой, сауны и активной бытовой химии без перчаток.",
+			"Кутикула и боковые валики быстрее выглядят сухими, если не хватает масла или крема. Достаточно наносить уход вечером и после мытья рук, чтобы маникюр дольше сохранял ухоженный вид.",
+			"Если покрытие начало отходить, не снимайте его самостоятельно. Так легко повредить верхний слой ногтя, и следующая коррекция будет держаться хуже.",
+		],
+		tips: ["Используйте перчатки для уборки.", "Наносите масло для кутикулы каждый день.", "Записывайтесь на коррекцию до сильного отрастания."],
+	},
+	{
+		id: "colored-hair-home-care",
+		category: "Волосы",
+		title: "Домашний уход после окрашивания",
+		text: "Что помогает сохранить цвет насыщенным, а волосы мягкими и сияющими.",
+		readingTime: "4 минуты",
+		body: [
+			"После окрашивания волосам нужен уход, который сохраняет пигмент и не перегружает длину. Шампунь для окрашенных волос, кондиционер и термозащита дают базу, с которой цвет выглядит ровнее.",
+			"Горячие инструменты быстрее вымывают оттенок, особенно на осветлённых волосах. Если укладка нужна часто, снижайте температуру и используйте средства с защитой от тепла.",
+			"Раз в неделю можно добавить маску, но важно не переборщить с плотными питательными текстурами: они могут утяжелять волосы и забирать блеск у свежего окрашивания.",
+		],
+		tips: ["Мойте голову тёплой, а не горячей водой.", "Не пропускайте термозащиту.", "Поддерживающий тон лучше подбирать с мастером."],
+	},
+	{
+		id: "pedicure-timing",
+		category: "Уход",
+		title: "Педикюр без спешки: когда пора записаться",
+		text: "Признаки, что стопам нужен уход, даже если покрытие ещё выглядит хорошо.",
+		readingTime: "3 минуты",
+		body: [
+			"Педикюр нужен не только тогда, когда отросло покрытие. Сухость, натоптыши, дискомфорт в обуви и грубые участки кожи — сигналы, что стопам пора уделить внимание.",
+			"Регулярный уход помогает не доводить кожу до трещин и болезненности. Мастер аккуратно обрабатывает зоны нагрузки, подбирает интенсивность процедуры и завершает уходом, который можно поддерживать дома.",
+			"Лучше планировать визит заранее, особенно перед поездкой или сезоном открытой обуви. Так стопы выглядят аккуратно без срочных решений в последний день.",
+		],
+		tips: ["Не срезайте грубую кожу самостоятельно.", "Берите удобную обувь после процедуры.", "Используйте крем для стоп несколько раз в неделю."],
+	},
+	{
+		id: "soft-brow-correction",
+		category: "Брови",
+		title: "Брови, которые не спорят с лицом",
+		text: "Почему мягкая коррекция часто выглядит дороже ярко выраженной формы.",
+		readingTime: "3 минуты",
+		body: [
+			"Слишком графичные брови могут перетягивать внимание на себя. Мягкая коррекция работает иначе: она подчёркивает глаза, но оставляет лицо живым и естественным.",
+			"Важны не только контур и цвет, но и плотность начала брови, плавность арки и оттенок окрашивания. Чем спокойнее переходы, тем дороже выглядит результат в повседневном макияже.",
+			"Если хочется обновить форму, лучше двигаться постепенно. Так проще сохранить густоту и не уйти в форму, которую потом придётся долго отращивать.",
+		],
+		tips: ["Не затемняйте брови сильнее корней волос.", "Оставляйте начало брови мягким.", "Для укладки используйте прозрачный или оттеночный гель."],
+	},
+	{
+		id: "lash-aftercare",
+		category: "Ресницы",
+		title: "Как сохранить лёгкость взгляда после процедуры",
+		text: "Рекомендации, которые помогают продлить аккуратный результат без перегруза.",
+		readingTime: "3 минуты",
+		body: [
+			"После процедуры ресницам важно дать время закрепиться. В первые часы лучше не мочить глаза, не использовать жирные средства рядом с линией роста и не тереть веки.",
+			"Лёгкость взгляда сохраняется дольше, если расчёсывать ресницы чистой щёточкой и аккуратно снимать макияж. Тяжёлые масла и плотные кремы могут быстрее нарушать форму.",
+			"Если хочется более выразительного эффекта, обсудите это на следующем визите. Иногда достаточно другой длины или изгиба, а не более плотного объёма.",
+		],
+		tips: ["Не спите лицом в подушку в первые сутки.", "Используйте мягкое очищение без масел.", "При дискомфорте не ждите коррекции, напишите мастеру."],
+	},
+	{
+		id: "combined-salon-visit",
+		category: "Салон",
+		title: "Как подготовиться к комплексному визиту",
+		text: "Что стоит учесть, если вы планируете несколько процедур в один день.",
+		readingTime: "4 минуты",
+		body: [
+			"Комплексный визит экономит время, но его лучше планировать заранее. Важно понимать длительность процедур, порядок мастеров и паузы между этапами.",
+			"Если в один день запланированы волосы, ногти, брови или ресницы, сообщите администратору обо всех пожеланиях сразу. Так расписание можно собрать без лишнего ожидания.",
+			"Перед визитом не стоит делать домашние эксперименты: самостоятельно тонировать волосы, активно выщипывать брови или снимать покрытие. Мастеру проще работать с исходным состоянием.",
+		],
+		tips: ["Приходите с запасом 5-10 минут.", "Возьмите фото желаемого результата.", "Если есть аллергии или чувствительность, скажите об этом заранее."],
+	},
+];
+
+const matteArticles = [...featuredArticles, ...articles];
+const normalizeFilter = (value: string) => value.trim().toLocaleLowerCase("ru-RU");
+const blogFilters = ["Все", ...categories];
+---
+
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<meta
+			name="description"
+			content="Статьи и советы NailsProfi об уходе, трендах и салонных процедурах."
+		/>
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="ru_RU" />
+		<meta property="og:title" content="Блог — NailsProfi" />
+		<meta
+			property="og:description"
+			content="Статьи и советы NailsProfi об уходе, трендах и салонных процедурах."
+		/>
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<title>Блог — NailsProfi</title>
+	</head>
+	<body>
+		<a class="skip-link" href="#main-content">Перейти к содержимому</a>
+		<SiteHeader />
+		<main id="main-content" class="blog-page">
+			<section class="blog-hero" aria-labelledby="blog-title">
+				<h1 id="blog-title">Статьи и советы от нашего салона</h1>
+					<nav class="blog-filters" aria-label="Темы блога">
+						{
+							blogFilters.map((filter, index) => (
+								<button
+									class={index === 0 ? "blog-filter blog-filter--active" : "blog-filter"}
+									type="button"
+									data-blog-filter={normalizeFilter(filter)}
+								>
+									{filter}
+								</button>
+							))
+						}
+					</nav>
+			</section>
+
+			<section class="blog-matte-section" aria-labelledby="blog-matte-title">
+				<div class="blog-section-head">
+					<p id="blog-matte-title">Главные материалы</p>
+				</div>
+
+				<div class="blog-matte-stage">
+					<div class="blog-featured-grid" aria-label="Главные материалы блога">
+						{
+								featuredArticles.map((article) => (
+									<article class="blog-matte-card">
+									<p>{article.category}</p>
+									<h3>{article.title}</h3>
+									<span>{article.text}</span>
+									<button class="blog-read-button" type="button" data-article-toggle={article.id}>
+										<span>Читать статью</span>
+										<svg aria-hidden="true" viewBox="0 0 24 10" focusable="false">
+											<path d="M1 5h20m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+										</svg>
+									</button>
+								</article>
+							))
+						}
+					</div>
+				</div>
+			</section>
+
+			<section class="blog-all-section" aria-labelledby="blog-all-title" data-blog-all-section>
+				<div class="blog-section-head">
+					<p id="blog-all-title">Все статьи</p>
+				</div>
+				<div class="blog-list" data-blog-list>
+					{
+							matteArticles.map((article, index) => (
+								<article
+									class="blog-card"
+									data-blog-card
+									data-blog-category={normalizeFilter(article.category)}
+									data-blog-index={index}
+								>
+								<p>{article.category}</p>
+								<h2>{article.title}</h2>
+								<span>{article.text}</span>
+								<button class="blog-read-button" type="button" data-article-toggle={article.id}>
+									<span>Читать далее</span>
+									<svg aria-hidden="true" viewBox="0 0 24 10" focusable="false">
+										<path d="M1 5h20m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+									</svg>
+								</button>
+							</article>
+						))
+					}
+				</div>
+			</section>
+			<dialog class="blog-reader" data-article-dialog aria-labelledby="blog-reader-title">
+					<div class="blog-reader__surface">
+						<form method="dialog" class="blog-reader__topline">
+							<button class="blog-reader__icon-button" type="submit" aria-label="Закрыть статью">
+								<svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+									<path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+							</svg>
+						</button>
+					</form>
+					<h2 id="blog-reader-title" data-article-title></h2>
+					<ul class="blog-reader__tags" data-article-tags aria-label="Теги статьи"></ul>
+					<div class="blog-reader__content" data-article-body></div>
+					<ul class="blog-reader__tips" data-article-tips aria-label="Короткие советы"></ul>
+				</div>
+			</dialog>
+			<script type="application/json" id="blog-articles-data" is:inline set:html={JSON.stringify(matteArticles)} />
+		</main>
+	</body>
+</html>
+
+	<script>
+		type BlogArticle = {
+			id: string;
+			category: string;
+			title: string;
+			readingTime: string;
+			body: string[];
+			tips: string[];
+		};
+
+		const articleDataNode = document.getElementById("blog-articles-data");
+		const articleDialog = document.querySelector<HTMLDialogElement>("[data-article-dialog]");
+		const articleTitle = document.querySelector<HTMLElement>("[data-article-title]");
+		const articleTags = document.querySelector<HTMLElement>("[data-article-tags]");
+		const articleBody = document.querySelector<HTMLElement>("[data-article-body]");
+		const articleTips = document.querySelector<HTMLElement>("[data-article-tips]");
+		const articleButtons = document.querySelectorAll<HTMLButtonElement>("[data-article-toggle]");
+		const filterButtons = document.querySelectorAll<HTMLButtonElement>("[data-blog-filter]");
+		const blogList = document.querySelector<HTMLElement>("[data-blog-list]");
+		const blogAllSection = document.querySelector<HTMLElement>("[data-blog-all-section]");
+		const blogArticles = JSON.parse(articleDataNode?.textContent || "[]") as BlogArticle[];
+		const articlesById = new Map(blogArticles.map((article) => [article.id, article]));
+		let lastArticleButton: HTMLButtonElement | null = null;
+
+		const normalizeFilter = (value: string) => value.trim().toLocaleLowerCase("ru-RU");
+
+		function applyBlogFilter(filter: string) {
+			const selectedFilter = normalizeFilter(filter || "все");
+
+			filterButtons.forEach((button) => {
+				button.classList.toggle("blog-filter--active", button.dataset.blogFilter === selectedFilter);
+			});
+
+			const cards = Array.from(blogList?.querySelectorAll<HTMLElement>("[data-blog-card]") || []);
+			cards
+				.sort((firstCard, secondCard) => {
+					const firstMatches = firstCard.dataset.blogCategory === selectedFilter;
+					const secondMatches = secondCard.dataset.blogCategory === selectedFilter;
+
+					if (selectedFilter !== "все" && firstMatches !== secondMatches) {
+						return firstMatches ? -1 : 1;
+					}
+
+					return Number(firstCard.dataset.blogIndex || 0) - Number(secondCard.dataset.blogIndex || 0);
+				})
+				.forEach((card) => blogList?.append(card));
+
+			blogAllSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+		}
+
+		function renderBlogArticle(article: BlogArticle) {
+			if (!articleTitle || !articleTags || !articleBody || !articleTips) return;
+
+			articleTitle.textContent = article.title;
+			const tag = document.createElement("li");
+			const tagButton = document.createElement("button");
+			tagButton.type = "button";
+			tagButton.dataset.blogFilterLink = normalizeFilter(article.category);
+			tagButton.textContent = article.category;
+			tag.append(tagButton);
+
+			const time = document.createElement("li");
+			time.className = "blog-reader__time";
+			time.textContent = article.readingTime;
+			articleTags.replaceChildren(tag, time);
+			articleBody.replaceChildren(
+				...article.body.map((paragraph) => {
+					const element = document.createElement("p");
+					element.textContent = paragraph;
+					return element;
+				}),
+			);
+			articleTips.replaceChildren(
+				...article.tips.map((tip) => {
+					const element = document.createElement("li");
+					element.textContent = tip;
+					return element;
+				}),
+			);
+		}
+
+		articleButtons.forEach((button) => {
+			button.addEventListener("click", () => {
+				const articleId = button.dataset.articleToggle;
+				const article = articleId ? articlesById.get(articleId) : undefined;
+				if (!article || !articleDialog) return;
+
+				lastArticleButton = button;
+				renderBlogArticle(article);
+				if (articleDialog.open) return;
+
+				articleDialog.showModal();
+			});
+		});
+
+		filterButtons.forEach((button) => {
+			button.addEventListener("click", () => {
+				applyBlogFilter(button.dataset.blogFilter || "все");
+			});
+		});
+
+		articleTags?.addEventListener("click", (event) => {
+			const button = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-blog-filter-link]");
+			if (!button) return;
+
+			lastArticleButton = null;
+			articleDialog?.close();
+			applyBlogFilter(button.dataset.blogFilterLink || "все");
+		});
+
+		articleDialog?.addEventListener("click", (event) => {
+			if (event.target === articleDialog) {
+				articleDialog.close();
+			}
+		});
+
+		articleDialog?.addEventListener("close", () => {
+			lastArticleButton?.focus();
+		});
+
+</script>
+
+<style>
+	.blog-page {
+		width: min(100%, calc(var(--content-width) + var(--page-gutter)));
+		margin-inline: auto;
+		padding: clamp(1.5rem, 2.8vw, 3rem) var(--page-gutter) clamp(2rem, 4vw, 4.5rem);
+	}
+
+	.blog-hero {
+		display: grid;
+		gap: clamp(1rem, 1.6vw, 1.5rem);
+	}
+
+	.blog-hero h1 {
+		max-width: 980px;
+		margin: 0;
+		color: var(--color-text);
+		font-size: clamp(2.5rem, 5vw, 5.8rem);
+		font-weight: 400;
+		line-height: 1.02;
+		letter-spacing: 0;
+	}
+
+	.blog-filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+
+	.blog-filter {
+		appearance: none;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: clamp(4.8rem, 7vw, 7.8rem);
+		min-height: 38px;
+		padding: 0.55rem 1.25rem;
+		border: 1px solid rgb(105 101 96 / 18%);
+		border-radius: 999px;
+		background: rgb(255 255 255 / 34%);
+		color: rgb(23 25 22 / 82%);
+		cursor: pointer;
+		font: inherit;
+		font-size: 0.93rem;
+		line-height: 1.1;
+		box-shadow: inset 0 1px 0 rgb(255 255 255 / 54%);
+	}
+
+	.blog-filter--active {
+		border-color: rgb(105 101 96 / 24%);
+		background: #d7d3cc;
+		color: #2f2d2a;
+	}
+
+	.blog-section-head {
+		display: flex;
+		align-items: end;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	.blog-section-head p {
+		margin: 0;
+		color: var(--color-muted);
+		font-size: 0.78rem;
+		font-weight: 600;
+		line-height: 1;
+		letter-spacing: 0;
+		text-transform: uppercase;
+	}
+
+	.blog-section-head h2 {
+		margin: 0;
+		font-size: clamp(2rem, 3.2vw, 4rem);
+		font-weight: 400;
+		line-height: 1;
+		letter-spacing: 0;
+	}
+
+	.blog-matte-section {
+		display: grid;
+		gap: clamp(1rem, 1.7vw, 1.5rem);
+		margin-top: clamp(1rem, 1.7vw, 1.5rem);
+	}
+
+	.blog-matte-stage {
+		position: relative;
+		display: grid;
+		align-items: center;
+		min-height: clamp(360px, 38vw, 560px);
+		overflow: hidden;
+		border-radius: var(--radius-hero);
+		background:
+			linear-gradient(115deg, rgb(255 250 246 / 24%), rgb(255 255 255 / 10%)),
+			url("/images/nailprofi-component-01-bg.png") center / cover;
+		box-shadow: inset 0 1px 0 rgb(255 255 255 / 70%);
+	}
+
+	.blog-featured-grid {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: clamp(0.75rem, 1.4vw, 1.25rem);
+		padding: clamp(1rem, 2vw, 1.75rem);
+	}
+
+	.blog-matte-card {
+		display: grid;
+		align-content: space-between;
+		min-height: clamp(190px, 18vw, 280px);
+		padding: clamp(1.1rem, 1.8vw, 1.75rem);
+		border: 1px solid rgb(255 255 255 / 46%);
+		border-radius: clamp(1.15rem, 1.6vw, 1.75rem);
+		background: rgb(255 255 255 / 32%);
+		box-shadow:
+			inset 0 1px 0 rgb(255 255 255 / 50%),
+			0 20px 60px rgb(72 57 45 / 7%);
+		backdrop-filter: blur(22px) saturate(112%);
+	}
+
+	.blog-matte-card::before {
+		content: none;
+	}
+
+	.blog-matte-card p {
+		margin: 0;
+		color: #7d7468;
+		font-size: 0.78rem;
+		font-weight: 600;
+		line-height: 1;
+		letter-spacing: 0;
+		text-transform: uppercase;
+	}
+
+	.blog-matte-card h3 {
+		max-width: 13ch;
+		margin: 1rem 0 0;
+		color: var(--color-text);
+		font-size: clamp(1.45rem, 2vw, 2.3rem);
+		font-weight: 400;
+		line-height: 1.08;
+		letter-spacing: 0;
+	}
+
+	.blog-matte-card span {
+		display: block;
+		max-width: 28ch;
+		margin-top: 1rem;
+		color: rgb(23 25 22 / 76%);
+		font-size: clamp(0.86rem, 1vw, 1rem);
+		line-height: 1.35;
+	}
+
+	.blog-read-button {
+		appearance: none;
+		border: 0;
+		background: transparent;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		width: fit-content;
+		margin-top: clamp(1.25rem, 2vw, 2rem);
+		padding: 0;
+		color: #7d7468;
+		cursor: pointer;
+		font: inherit;
+		font-size: 0.88rem;
+		line-height: 1.15;
+	}
+
+	.blog-read-button span {
+		display: inline;
+		max-width: none;
+		margin: 0;
+		color: inherit;
+		font: inherit;
+		line-height: inherit;
+	}
+
+	.blog-read-button svg {
+		width: 1.35rem;
+		height: auto;
+		transition: transform 160ms var(--ease-out);
+	}
+
+	.blog-read-button:hover,
+	.blog-read-button:focus-visible {
+		color: #4f5946;
+	}
+
+	.blog-read-button:hover svg,
+	.blog-read-button:focus-visible svg {
+		transform: translateX(0.16rem);
+	}
+
+	.blog-read-button:focus-visible,
+	.blog-reader__icon-button:focus-visible {
+		outline: 2px solid rgb(79 89 70 / 44%);
+		outline-offset: 4px;
+		border-radius: 999px;
+	}
+
+	.blog-all-section {
+		display: grid;
+		gap: clamp(1rem, 1.7vw, 1.5rem);
+		margin-top: clamp(1.35rem, 2.3vw, 2.5rem);
+	}
+
+	.blog-card {
+		position: relative;
+		isolation: isolate;
+		display: grid;
+		align-content: start;
+		overflow: hidden;
+		border: 1px solid rgb(255 255 255 / 56%);
+		background:
+			linear-gradient(145deg, rgb(255 255 255 / 86%), rgb(239 236 230 / 66%)),
+			radial-gradient(circle at 88% 14%, rgb(112 124 101 / 10%), transparent 34%),
+			linear-gradient(135deg, rgb(224 219 211 / 30%), rgb(194 200 184 / 20%)),
+			repeating-radial-gradient(circle at 20% 20%, rgb(45 42 38 / 4%) 0 1px, transparent 1px 4px);
+		box-shadow:
+			inset 0 1px 0 rgb(255 255 255 / 76%),
+			0 16px 42px rgb(55 45 38 / 7%);
+	}
+
+	.blog-card::before {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		opacity: 0.56;
+		background:
+			repeating-linear-gradient(12deg, rgb(71 66 58 / 3%) 0 1px, transparent 1px 7px),
+			radial-gradient(circle at 18% 8%, rgb(112 124 101 / 16%), transparent 32%);
+		content: "";
+	}
+
+	.blog-card {
+		min-height: 225px;
+		padding: clamp(1.25rem, 1.7vw, 1.9rem);
+		border-radius: clamp(1rem, 1.4vw, 1.45rem);
+	}
+
+	.blog-card p {
+		margin: 0;
+		color: #7d7468;
+		font-size: 0.78rem;
+		font-weight: 600;
+		line-height: 1;
+		letter-spacing: 0;
+		text-transform: uppercase;
+	}
+
+	.blog-card h2 {
+		margin: 1.25rem 0 0;
+		color: var(--color-text);
+		font-size: clamp(1.32rem, 1.7vw, 2rem);
+		font-weight: 400;
+		line-height: 1.14;
+		letter-spacing: 0;
+	}
+
+	.blog-card span {
+		display: block;
+		max-width: 32ch;
+		margin-top: 1.25rem;
+		color: var(--color-muted);
+		font-size: clamp(0.93rem, 1vw, 1rem);
+		line-height: 1.45;
+	}
+
+	.blog-card .blog-read-button {
+		margin-top: auto;
+		padding-top: clamp(1.5rem, 3vw, 2.5rem);
+	}
+
+	.blog-card .blog-read-button span {
+		display: inline;
+		max-width: none;
+		margin: 0;
+		color: inherit;
+		font: inherit;
+		line-height: inherit;
+	}
+
+	.blog-reader {
+		width: min(920px, calc(100vw - 2rem));
+		max-height: min(760px, calc(100dvh - 2rem));
+		overflow: auto;
+		padding: 0;
+		border: 0;
+		border-radius: clamp(1.1rem, 2vw, 1.8rem);
+		background: transparent;
+		color: var(--color-text);
+		box-shadow: 0 32px 90px rgb(55 45 38 / 22%);
+	}
+
+	.blog-reader::backdrop {
+		background: rgb(23 25 22 / 34%);
+		backdrop-filter: blur(10px);
+	}
+
+	.blog-reader__surface {
+		position: relative;
+		display: grid;
+		gap: clamp(1.1rem, 1.8vw, 1.6rem);
+		padding: clamp(1.35rem, 3vw, 3rem);
+		border: 1px solid rgb(255 255 255 / 62%);
+		border-radius: inherit;
+		background:
+			linear-gradient(145deg, rgb(255 255 255 / 94%), rgb(241 238 233 / 88%)),
+			radial-gradient(circle at 100% 0%, rgb(112 124 101 / 16%), transparent 34%);
+		box-shadow: inset 0 1px 0 rgb(255 255 255 / 78%);
+	}
+
+	.blog-reader__topline {
+		position: absolute;
+		top: clamp(0.8rem, 1.5vw, 1.2rem);
+		right: clamp(0.8rem, 1.5vw, 1.2rem);
+		margin: 0;
+	}
+
+	.blog-reader__icon-button {
+		appearance: none;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 42px;
+		height: 42px;
+		padding: 0;
+		border: 1px solid rgb(105 101 96 / 16%);
+		border-radius: 999px;
+		background: rgb(255 255 255 / 44%);
+		color: rgb(23 25 22 / 72%);
+		cursor: pointer;
+	}
+
+	.blog-reader__icon-button svg {
+		width: 1.05rem;
+		height: 1.05rem;
+	}
+
+	.blog-reader h2 {
+		max-width: min(760px, calc(100% - 3.4rem));
+		margin: 0;
+		color: var(--color-text);
+		font-size: clamp(1.72rem, 3vw, 3.1rem);
+		font-weight: 300;
+		line-height: 1.08;
+		letter-spacing: 0;
+	}
+
+	.blog-reader__tags {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.7rem;
+		width: min(100%, 860px);
+		margin: -0.35rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	:global(.blog-reader__tags li) {
+		display: inline-flex;
+		align-items: center;
+		color: rgb(39 39 35 / 72%);
+		font-size: 0.86rem;
+		line-height: 1;
+	}
+
+	:global(.blog-reader__tags button) {
+		appearance: none;
+		min-height: 34px;
+		padding: 0.45rem 0.82rem;
+		border: 1px solid rgb(105 101 96 / 16%);
+		border-radius: 999px;
+		background: rgb(255 255 255 / 54%);
+		color: inherit;
+		cursor: pointer;
+		font: inherit;
+		box-shadow: inset 0 1px 0 rgb(255 255 255 / 62%);
+	}
+
+	:global(.blog-reader__tags button:hover),
+	:global(.blog-reader__tags button:focus-visible) {
+		border-color: rgb(105 101 96 / 22%);
+		background: rgb(255 255 255 / 68%);
+		color: var(--color-text);
+	}
+
+	.blog-filter:focus-visible,
+	:global(.blog-reader__tags button:focus-visible) {
+		outline: 2px solid rgb(79 89 70 / 44%);
+		outline-offset: 4px;
+	}
+
+	:global(.blog-reader__time) {
+		position: relative;
+		gap: 0.42rem;
+		color: rgb(39 39 35 / 58%);
+	}
+
+	:global(.blog-reader__time::before) {
+		width: 0.95rem;
+		aspect-ratio: 1;
+		border: 1.5px solid currentColor;
+		border-radius: 999px;
+		content: "";
+	}
+
+	:global(.blog-reader__time::after) {
+		position: absolute;
+		top: 50%;
+		left: 0.43rem;
+		width: 0.32rem;
+		height: 0.22rem;
+		border-bottom: 1.5px solid currentColor;
+		border-left: 1.5px solid currentColor;
+		content: "";
+		transform: translateY(-55%);
+	}
+
+	.blog-reader__content {
+		display: grid;
+		gap: 0.9rem;
+		width: min(100%, 860px);
+	}
+
+	:global(.blog-reader__content p) {
+		margin: 0;
+		color: rgb(39 39 35 / 82%);
+		font-size: clamp(1rem, 1.05vw, 1.08rem);
+		line-height: 1.6;
+	}
+
+	.blog-reader__tips {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 0.52rem;
+		width: min(100%, 860px);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	:global(.blog-reader__tips li) {
+		color: rgb(39 39 35 / 76%);
+		font-size: 0.92rem;
+		line-height: 1.45;
+	}
+
+	.blog-list {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--page-gutter);
+	}
+
+	@media (max-width: 1100px) {
+		.blog-list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.blog-featured-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 720px) {
+		.blog-page {
+			padding-top: 1.75rem;
+		}
+
+		.blog-section-head {
+			align-items: flex-start;
+			flex-direction: column;
+		}
+
+		.blog-matte-stage {
+			min-height: auto;
+		}
+
+		.blog-featured-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.blog-matte-card {
+			min-height: 190px;
+		}
+
+		.blog-list {
+			grid-template-columns: 1fr;
+		}
+
+		.blog-reader {
+			width: calc(100vw - 1rem);
+			max-height: calc(100dvh - 1rem);
+		}
+
+		.blog-reader__content,
+		.blog-reader__tips {
+			grid-template-columns: 1fr;
+		}
+
+		.blog-filter {
+			min-width: 0;
+		}
+	}
+</style>

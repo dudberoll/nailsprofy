@@ -1,0 +1,42 @@
+---
+interface Contacts {
+	address: string;
+	hours: string;
+	emails: string[];
+	social_urls?: string[];
+}
+
+interface Props {
+	contacts: Contacts;
+	primaryPhone: string;
+	phoneHref: string;
+}
+
+const { contacts, primaryPhone, phoneHref } = Astro.props;
+const telegramUrl = contacts.social_urls?.find((url) => url.includes("t.me"));
+---
+
+<section class="studio-section" id="contacts" aria-labelledby="contacts-title">
+	<div class="studio-card">
+		<div>
+			<h2 id="contacts-title">Студия у Парка Культуры</h2>
+			<p>{contacts.address}</p>
+		</div>
+		<div class="studio-meta">
+			<p>{contacts.hours}</p>
+			<div class="studio-phone">
+				<a href={phoneHref}>{primaryPhone}</a>
+				{
+					telegramUrl && (
+						<a href={telegramUrl} target="_blank" rel="noopener noreferrer" aria-label="Telegram NailsProfi">
+							<svg viewBox="0 0 24 24" aria-hidden="true">
+								<path d="M20.6 4.5 3.8 11c-1.1.4-1.1 1.1-.2 1.4l4.3 1.3 1.7 5.1c.2.6.4.8.8.8.3 0 .5-.1.8-.4l2.4-2.3 4.9 3.6c.9.5 1.5.3 1.7-.8l3.1-14.5c.3-1.2-.4-1.7-1.5-1.3Zm-11.9 8 9.7-6.1c.5-.3.9-.1.5.2l-8.3 7.5-.3 3.2-1.6-4.8Z" />
+							</svg>
+						</a>
+					)
+				}
+			</div>
+			<a href={`mailto:${contacts.emails[0]}`}>{contacts.emails[0]}</a>
+		</div>
+	</div>
+</section>

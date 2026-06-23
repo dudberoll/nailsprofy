@@ -1,0 +1,85 @@
+---
+import BrandStoryPreview from "../components/playground/BrandStoryPreview.astro";
+import MatteCards from "../components/playground/MatteCards.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import "../styles/global.css";
+---
+
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<meta
+			name="description"
+			content="Тестовая страница компонентов для сайта NailsProfi."
+		/>
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="ru_RU" />
+		<meta property="og:title" content="Компоненты — NailsProfi" />
+		<meta
+			property="og:description"
+			content="Витрина тестовых UI-компонентов для сайта NailsProfi."
+		/>
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<title>Компоненты — NailsProfi</title>
+	</head>
+	<body>
+		<a class="skip-link" href="#main-content">Перейти к содержимому</a>
+		<SiteHeader />
+		<main id="main-content">
+			<section class="components-hero" aria-labelledby="components-title">
+				<p>Playground</p>
+				<h1 id="components-title">Компоненты</h1>
+				<span>
+					Сюда будем добавлять новые варианты блоков и быстро смотреть, подходят ли
+					они сайту.
+				</span>
+			</section>
+
+			<BrandStoryPreview />
+			<MatteCards />
+		</main>
+	</body>
+</html>
+
+<style>
+	main {
+		display: grid;
+		gap: clamp(1.25rem, 2.6vw, 3rem);
+		padding: clamp(0.9rem, 1.8vw, 1.8rem) var(--page-gutter) clamp(1.75rem, 3.6vw, 3.8rem);
+	}
+
+	.components-hero {
+		display: grid;
+		gap: 1rem;
+		width: min(100%, var(--content-width));
+		margin-inline: auto;
+		padding-top: clamp(1.25rem, 3vw, 3.25rem);
+	}
+
+	.components-hero p {
+		margin: 0;
+		color: var(--color-muted);
+		font-size: 0.82rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.components-hero h1 {
+		margin: 0;
+		font-size: clamp(3rem, 8vw, 9rem);
+		font-weight: 400;
+		line-height: 0.9;
+		letter-spacing: -0.075em;
+	}
+
+	.components-hero span {
+		max-width: 560px;
+		color: var(--color-muted);
+		font-size: clamp(1rem, 1.25vw, 1.25rem);
+		line-height: 1.45;
+	}
+</style>
