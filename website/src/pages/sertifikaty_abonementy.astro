@@ -1,0 +1,606 @@
+---
+import SiteHeader from "../components/SiteHeader.astro";
+import data from "../data/nailsprofi.json";
+import "../styles/global.css";
+
+const bookingUrl = data.contacts.booking_url;
+
+const heroCards = [
+	{ label: "Сертификат", href: "#certificates" },
+	{ label: "Абонемент", href: "#abonements" },
+];
+
+const subscriptionGroups = [
+	{
+		title: "Маникюр без покрытия",
+		items: [
+			["Маникюр без покрытия / 5 посещений", "11 400 ₽"],
+			["Маникюр без покрытия / Топ мастер / 5 посещений", "12 350 ₽"],
+			["Маникюр без покрытия / 10 посещений", "22 320 ₽"],
+			["Маникюр без покрытия / Топ мастер / 10 посещений", "24 190 ₽"],
+			["Маникюр без покрытия / Мастер-эксперт / 5 посещений", "12 825 ₽"],
+			["Маникюр без покрытия / Мастер-эксперт / 10 посещений", "25 110 ₽"],
+		],
+	},
+	{
+		title: "Пилочный маникюр без покрытия",
+		items: [
+			["Пилочный маникюр без покрытия / 5 посещений", "13 300 ₽"],
+			["Пилочный маникюр без покрытия / Топ мастер / 5 посещений", "14 250 ₽"],
+			["Пилочный маникюр без покрытия / 10 посещений", "26 040 ₽"],
+			["Пилочный маникюр без покрытия / Топ мастер / 10 посещений", "27 900 ₽"],
+			["Пилочный маникюр без покрытия / Мастер-эксперт / 5 посещений", "14 725 ₽"],
+			["Пилочный маникюр без покрытия / Мастер-эксперт / 10 посещений", "28 830 ₽"],
+		],
+	},
+	{
+		title: "Комплекс маникюра с покрытием лака",
+		note: "В процедуру входит снятие лака. Бренды покрытий: Christina Fitzgerald и IQ Beauty.",
+		items: [
+			["Комплекс маникюра с покрытием лака / 5 посещений", "15 200 ₽"],
+			["Комплекс маникюра с покрытием лака / Топ мастер / 5 посещений", "17 100 ₽"],
+			["Комплекс маникюра с покрытием лака / 10 посещений", "29 760 ₽"],
+			["Комплекс маникюра с покрытием лака / Топ мастер / 10 посещений", "33 480 ₽"],
+			["Комплекс маникюра с покрытием лака / Мастер-эксперт / 5 посещений", "18 050 ₽"],
+			["Комплекс маникюра с покрытием лака / Мастер-эксперт / 10 посещений", "35 340 ₽"],
+		],
+	},
+	{
+		title: "Комплекс маникюра с покрытием гель-лака",
+		items: [
+			["Комплекс маникюра с покрытием гель-лака / 5 посещений", "18 525 ₽"],
+			["Комплекс маникюра с покрытием гель-лака / Топ мастер / 5 посещений", "20 425 ₽"],
+			["Комплекс маникюра с покрытием гель-лака / Мастер-эксперт / 5 посещений", "21 375 ₽"],
+			["Комплекс маникюра с покрытием гель-лака / 10 посещений", "36 270 ₽"],
+			["Комплекс маникюра с покрытием гель-лака / Топ мастер / 10 посещений", "39 990 ₽"],
+			["Комплекс маникюра с покрытием гель-лака / Мастер-эксперт / 10 посещений", "41 850 ₽"],
+		],
+	},
+	{
+		title: "Комплекс пилочного маникюра с покрытием лака",
+		note: "В процедуру входит снятие лака. Бренды покрытий: Christina Fitzgerald и IQ Beauty.",
+		items: [
+			["Комплекс пилочного маникюра с покрытием лака / 5 посещений", "17 100 ₽"],
+			["Комплекс пилочного маникюра с покрытием лака / Топ мастер / 5 посещений", "19 000 ₽"],
+			["Комплекс пилочного маникюра с покрытием лака / 10 посещений", "33 480 ₽"],
+			["Комплекс пилочного маникюра с покрытием лака / Топ мастер / 10 посещений", "37 200 ₽"],
+			["Комплекс пилочного маникюра с покрытием лака / Мастер-эксперт / 5 посещений", "19 950 ₽"],
+			["Комплекс пилочного маникюра с покрытием лака / Мастер-эксперт / 10 посещений", "39 060 ₽"],
+		],
+	},
+	{
+		title: "Комплекс пилочного маникюра с покрытием гель-лака",
+		note: "В процедуру входит снятие гель-лака и выравнивание ногтевой пластины базой.",
+		items: [
+			["Комплекс пилочного маникюра с покрытием гель-лака / 5 посещений", "20 425 ₽"],
+			["Комплекс пилочного маникюра с покрытием гель-лака / Топ мастер / 5 посещений", "22 325 ₽"],
+			["Комплекс пилочного маникюра с покрытием гель-лака / Мастер-эксперт / 5 посещений", "23 275 ₽"],
+			["Комплекс пилочного маникюра с покрытием гель-лака / 10 посещений", "39 990 ₽"],
+			["Комплекс пилочного маникюра с покрытием гель-лака / Топ мастер / 10 посещений", "43 710 ₽"],
+			["Комплекс пилочного маникюра с покрытием гель-лака / Мастер-эксперт / 10 посещений", "45 570 ₽"],
+		],
+	},
+	{
+		title: "Коррекция бровей",
+		items: [
+			["Коррекция бровей / 5 посещений", "7 125 ₽"],
+			["Коррекция бровей / 10 посещений", "13 950 ₽"],
+		],
+	},
+	{
+		title: "Ламинирование бровей",
+		items: [
+			["Ламинирование бровей / 5 посещений", "14 250 ₽"],
+			["Ламинирование бровей / 10 посещений", "27 900 ₽"],
+		],
+	},
+	{
+		title: "Ламинирование ресниц",
+		items: [
+			["Ламинирование ресниц / 5 посещений", "26 125 ₽"],
+			["Ламинирование ресниц / 10 посещений", "51 150 ₽"],
+		],
+	},
+	{
+		title: "Уход для волос от Kevin Murphy",
+		items: [
+			["Уход для волос от Kevin Murphy / 5 посещений", "30 875 ₽"],
+			["Уход для волос от Kevin Murphy / 10 посещений", "60 450 ₽"],
+		],
+	},
+];
+
+const faqItems = [
+	{
+		question: "Можно ли оформить сертификат на свою сумму?",
+		answer:
+			"Сертификаты доступны на фиксированные номиналы: 3 000, 5 000, 10 000, 15 000 и 20 000 рублей.",
+	},
+	{
+		question: "Можно ли купить продукцию по сертификату?",
+		answer:
+			"Да, сертификатом можно оплатить продукцию, которая представлена в салоне.",
+	},
+	{
+		question: "Можно ли использовать сертификат частично?",
+		answer:
+			"Да. Если сумма услуги меньше номинала, остаток сохраняется и может быть использован при следующем визите.",
+	},
+	{
+		question: "Как приобрести сертификат?",
+		answer:
+			"Физический сертификат можно приобрести в салоне. Онлайн-покупку и детали оформления уточните у администратора.",
+	},
+	{
+		question: "Правила использования сертификата",
+		answer:
+			"Сертификат действует 12 месяцев со дня покупки и может быть использован на услуги и продукцию салона.",
+	},
+	{
+		question: "Как использовать сертификат?",
+		answer:
+			"Назовите администратору код сертификата при оплате визита или покупки.",
+	},
+	{
+		question: "Что делать, если сертификат не пришел на почту?",
+		answer:
+			"Свяжитесь с нами по телефону или через онлайн-запись, администратор проверит покупку и поможет восстановить данные.",
+	},
+	{
+		question: "Как приобрести абонемент?",
+		answer:
+			"Абонемент можно оформить через администратора. Он закрепляется за клиентом и используется по мере посещений.",
+	},
+	{
+		question: "Срок действия абонемента",
+		answer: "Абонемент действует 12 месяцев со дня покупки.",
+	},
+	{
+		question: "Можно ли обменять абонемент?",
+		answer:
+			"Да, обмен возможен на абонемент аналогичного номинала или на более дорогой вариант с доплатой.",
+	},
+	{
+		question: "Можно ли вернуть абонемент?",
+		answer: "Возврат возможен по правилам салона и действующему законодательству.",
+	},
+];
+---
+
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<meta
+			name="description"
+			content="Подарочные сертификаты и абонементы NailsProfi."
+		/>
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="ru_RU" />
+		<meta property="og:title" content="Сертификаты и абонементы — NailsProfi" />
+		<meta
+			property="og:description"
+			content="Подарочные сертификаты и абонементы NailsProfi."
+		/>
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<title>Сертификаты и абонементы — NailsProfi</title>
+	</head>
+	<body>
+		<a class="skip-link" href="#main-content">Перейти к содержимому</a>
+		<SiteHeader />
+		<main id="main-content">
+			<section class="gift-hero" id="certificates" aria-label="Сертификаты и абонементы">
+				{heroCards.map((card) => <a href={card.href}>{card.label}</a>)}
+			</section>
+
+			<section class="gift-intro" aria-labelledby="gift-title">
+				<h1 id="gift-title">Подарочные сертификаты и абонементы NailsProfi</h1>
+				<p>
+					Сертификат NailsProfi — спокойный и красивый подарок для тех, кому
+					хочется подарить уход, выбор и время для себя.
+				</p>
+				<p>
+					Абонемент подойдет для регулярных процедур: можно заранее оплатить курс
+					любимых услуг и приходить в удобном ритме в течение года.
+				</p>
+				<a class="shader-booking-button" href={bookingUrl} target="_blank" rel="noopener noreferrer">
+					Уточнить оформление
+				</a>
+			</section>
+
+			<section class="subscription" id="abonements" aria-labelledby="subscription-title">
+				<div class="subscription__preview" aria-hidden="true">
+					<span>Личный абонемент</span>
+					<small>2/8&nbsp;&nbsp;Выберите услугу</small>
+				</div>
+				<div class="subscription__content">
+					<p class="subscription__eyebrow">Абонемент</p>
+					<h2 id="subscription-title">Выберите услугу</h2>
+					<p>
+						Выберите услугу, количество посещений и формат мастера. Абонемент
+						действует 12 месяцев со дня оформления.
+					</p>
+					<div class="subscription__groups">
+						{
+							subscriptionGroups.map((group, index) => (
+								<details open={index === 0}>
+									<summary>
+										<span>{group.title}</span>
+										<small>{group.items.length} варианта</small>
+									</summary>
+									{group.note ? <p class="subscription__note">{group.note}</p> : null}
+									<ul>
+										{group.items.map(([name, price]) => (
+											<li>
+												<span>{name}</span>
+												<strong>{price}</strong>
+											</li>
+										))}
+									</ul>
+								</details>
+							))
+						}
+					</div>
+				</div>
+			</section>
+
+			<section class="gift-faq" aria-labelledby="faq-title">
+				<h2 id="faq-title">Ответы на частые вопросы</h2>
+				<div class="gift-faq__list">
+					{
+						faqItems.map((item) => (
+							<details>
+								<summary>{item.question}</summary>
+								<p>{item.answer}</p>
+							</details>
+						))
+					}
+				</div>
+			</section>
+		</main>
+	</body>
+</html>
+
+<style>
+	main {
+		display: grid;
+		gap: clamp(1.75rem, 3vw, 4rem);
+		min-width: 0;
+		overflow: hidden;
+		padding: clamp(1.25rem, 2.4vw, 2rem) var(--page-gutter) clamp(2.5rem, 5vw, 5rem);
+	}
+
+	.gift-hero,
+	.gift-intro,
+	.gift-faq {
+		width: min(100%, var(--content-width));
+		margin-inline: auto;
+	}
+
+	.gift-hero {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: clamp(1rem, 1.6vw, 1.5rem);
+	}
+
+	.gift-hero a {
+		display: grid;
+		place-items: center;
+		aspect-ratio: 1.12;
+		min-height: 280px;
+		border-radius: clamp(1.25rem, 2vw, 2rem);
+		background:
+			linear-gradient(145deg, rgb(255 255 255 / 28%), rgb(255 255 255 / 0%)),
+			linear-gradient(145deg, #8e8681, #4e4945);
+		color: #fffdf9;
+		font-size: clamp(2rem, 4.2vw, 4.5rem);
+		font-weight: 400;
+		line-height: 1;
+		text-decoration: none;
+		text-align: center;
+	}
+
+	.gift-hero a:nth-child(2) {
+		background:
+			linear-gradient(145deg, rgb(255 255 255 / 32%), rgb(255 255 255 / 0%)),
+			linear-gradient(145deg, #cdb9c4, #7d6c73);
+	}
+
+	.gift-hero a:active {
+		transform: scale(0.99);
+	}
+
+	.gift-intro {
+		display: grid;
+		gap: clamp(1rem, 1.7vw, 1.5rem);
+		max-width: min(100%, 1120px);
+	}
+
+	.gift-intro h1,
+	.gift-faq h2 {
+		margin: 0;
+		color: var(--color-text);
+		font-size: clamp(2.25rem, 5.2vw, 5.5rem);
+		font-weight: 400;
+		line-height: 0.95;
+		letter-spacing: -0.065em;
+	}
+
+	.gift-intro p {
+		max-width: 900px;
+		margin: 0;
+		color: var(--color-muted);
+		font-size: clamp(1rem, 1.35vw, 1.4rem);
+		line-height: 1.45;
+	}
+
+	.gift-intro a {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: fit-content;
+		min-height: 48px;
+		margin-top: 0.25rem;
+		padding: 0.85rem 1.4rem;
+		border: 1px solid var(--shader-booking-border);
+		border-radius: 999px;
+		background: var(--shader-booking-background);
+		color: var(--shader-booking-text);
+		text-decoration: none;
+		transition:
+			border-color 160ms var(--ease-out),
+			box-shadow 160ms var(--ease-out),
+			transform 120ms var(--ease-out);
+	}
+
+	.gift-intro a:hover {
+		border-color: var(--shader-booking-border-strong);
+		box-shadow: 0 14px 30px rgb(201 138 165 / 18%);
+	}
+
+	.gift-intro a:active {
+		transform: scale(0.97);
+	}
+
+	.gift-faq {
+		display: grid;
+		gap: clamp(1.5rem, 3vw, 3.5rem);
+	}
+
+	.subscription {
+		display: grid;
+		grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+		gap: clamp(1rem, 1.6vw, 1.5rem);
+		width: min(100%, var(--content-width));
+		margin-inline: auto;
+	}
+
+	.subscription__preview {
+		position: sticky;
+		top: 1.5rem;
+		display: grid;
+		align-content: center;
+		gap: clamp(8rem, 16vw, 15rem);
+		min-height: min(72vw, 970px);
+		padding: clamp(2rem, 4vw, 4rem);
+		border-radius: clamp(1.25rem, 2vw, 2rem);
+		background:
+			linear-gradient(145deg, rgb(255 255 255 / 28%), rgb(255 255 255 / 0%)),
+			linear-gradient(145deg, #cdb9c4, #7d6c73);
+		color: #fffdf9;
+	}
+
+	.subscription__preview span {
+		max-width: 560px;
+		font-size: clamp(2.4rem, 5vw, 5.5rem);
+		font-weight: 400;
+		line-height: 0.95;
+		text-transform: uppercase;
+	}
+
+	.subscription__preview small {
+		font-size: clamp(1rem, 1.8vw, 2rem);
+	}
+
+	.subscription__content {
+		display: grid;
+		align-content: start;
+		gap: 1rem;
+		min-width: 0;
+	}
+
+	.subscription__eyebrow {
+		margin: 0;
+		color: var(--color-muted);
+		font-size: 0.82rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.subscription__content h2 {
+		margin: 0;
+		font-size: clamp(2rem, 4vw, 4rem);
+		font-weight: 400;
+		line-height: 0.98;
+		letter-spacing: -0.045em;
+	}
+
+	.subscription__content > p:not(.subscription__eyebrow) {
+		max-width: 720px;
+		margin: 0 0 0.5rem;
+		color: var(--color-muted);
+		font-size: clamp(1rem, 1.2vw, 1.2rem);
+		line-height: 1.45;
+	}
+
+	.subscription__groups {
+		display: grid;
+		gap: 0.8rem;
+	}
+
+	.subscription details {
+		overflow: hidden;
+		border-radius: clamp(1rem, 1.5vw, 1.5rem);
+		background: #f8f7f5;
+	}
+
+	.subscription summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		min-height: 76px;
+		padding: clamp(1rem, 1.6vw, 1.5rem);
+		color: var(--color-text);
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.subscription summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.subscription summary span {
+		min-width: 0;
+		font-size: clamp(1.05rem, 1.35vw, 1.45rem);
+		line-height: 1.15;
+	}
+
+	.subscription summary small {
+		margin-left: auto;
+		color: var(--color-muted);
+		font-size: 0.9rem;
+		white-space: nowrap;
+	}
+
+	.subscription summary::after {
+		flex: 0 0 auto;
+		content: "+";
+		color: var(--color-muted);
+		font-size: 1.5rem;
+		line-height: 1;
+	}
+
+	.subscription details[open] summary::after {
+		content: "−";
+	}
+
+	.subscription__note {
+		margin: 0;
+		padding: 0 clamp(1rem, 1.6vw, 1.5rem) 1rem;
+		color: var(--color-muted);
+		font-size: 0.95rem;
+		line-height: 1.45;
+	}
+
+	.subscription ul {
+		display: grid;
+		gap: 0.5rem;
+		margin: 0;
+		padding: 0 clamp(1rem, 1.6vw, 1.5rem) clamp(1rem, 1.6vw, 1.5rem);
+		list-style: none;
+	}
+
+	.subscription li {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
+		gap: 1rem;
+		min-height: 58px;
+		padding: 0.85rem 1rem;
+		border-radius: 999px;
+		background: var(--color-surface);
+	}
+
+	.subscription li span,
+	.subscription li strong {
+		font-size: clamp(0.9rem, 1vw, 1rem);
+		line-height: 1.25;
+	}
+
+	.subscription li strong {
+		font-weight: 500;
+		white-space: nowrap;
+	}
+
+	.gift-faq h2 {
+		font-size: clamp(2rem, 4vw, 4rem);
+		letter-spacing: -0.045em;
+	}
+
+	.gift-faq__list {
+		display: grid;
+		gap: clamp(0.75rem, 1.1vw, 1rem);
+	}
+
+	.gift-faq details {
+		border-radius: clamp(1rem, 1.5vw, 1.5rem);
+		background: #f8f7f5;
+	}
+
+	.gift-faq summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		min-height: 72px;
+		padding: clamp(1rem, 1.6vw, 1.5rem);
+		color: var(--color-text);
+		font-size: clamp(1rem, 1.35vw, 1.35rem);
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.gift-faq summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.gift-faq summary::after {
+		flex: 0 0 auto;
+		content: "+";
+		color: var(--color-muted);
+		font-size: 1.5rem;
+		line-height: 1;
+	}
+
+	.gift-faq details[open] summary::after {
+		content: "−";
+	}
+
+	.gift-faq details p {
+		max-width: 860px;
+		margin: 0;
+		padding: 0 clamp(1rem, 1.6vw, 1.5rem) clamp(1rem, 1.6vw, 1.5rem);
+		color: var(--color-muted);
+		font-size: clamp(0.95rem, 1.1vw, 1.1rem);
+		line-height: 1.5;
+	}
+
+	@media (max-width: 760px) {
+		.gift-hero {
+			grid-template-columns: 1fr;
+		}
+
+		.gift-hero a {
+			aspect-ratio: 1.18;
+			min-height: 220px;
+		}
+
+		.subscription {
+			grid-template-columns: 1fr;
+		}
+
+		.subscription__preview {
+			position: static;
+			min-height: 320px;
+		}
+
+		.subscription li {
+			grid-template-columns: 1fr;
+			border-radius: 1.25rem;
+		}
+	}
+</style>

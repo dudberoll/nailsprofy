@@ -4,6 +4,8 @@ import data from "../data/nailsprofi.json";
 import { serviceCategories } from "../data/servicesCatalog";
 
 const navigation = [
+	{ label: "Сертификаты", href: "/sertifikaty_abonementy" },
+	{ label: "Бренды", href: "/brendy-otzyvy" },
 	{ label: "Мастера", href: "/#masters" },
 	{ label: "О салоне", href: "/#about" },
 	{ label: "Блог", href: "/blog" },
@@ -14,6 +16,8 @@ const navigation = [
 const isServicesPage = Astro.url.pathname.startsWith("/services");
 const isComponentsPage = Astro.url.pathname.startsWith("/components");
 const isBlogPage = Astro.url.pathname.startsWith("/blog");
+const isCertificatesPage = Astro.url.pathname.startsWith("/sertifikaty_abonementy");
+const isBlocksPage = Astro.url.pathname.startsWith("/brendy-otzyvy");
 const bookingUrl = data.contacts.booking_url;
 const serviceMenuItems = serviceCategories.map(({ id, label }) => ({ id, label }));
 ---
@@ -21,7 +25,7 @@ const serviceMenuItems = serviceCategories.map(({ id, label }) => ({ id, label }
 <header class="site-header" data-site-header>
 	<div class="site-header__inner">
 		<a class="site-header__logo" href="/" aria-label="NailsProfi, на главную">
-			NailsProfi
+			<img src="/images/nailsprofi-logo.png" alt="" width="489" height="206" />
 		</a>
 
 		<nav class="site-header__nav" aria-label="Основная навигация">
@@ -40,7 +44,9 @@ const serviceMenuItems = serviceCategories.map(({ id, label }) => ({ id, label }
 								href={item.href}
 								aria-current={
 									(isComponentsPage && item.href === "/components") ||
-									(isBlogPage && item.href === "/blog")
+									(isBlogPage && item.href === "/blog") ||
+									(isBlocksPage && item.href === "/brendy-otzyvy") ||
+									(isCertificatesPage && item.href === "/sertifikaty_abonementy")
 										? "page"
 										: undefined
 								}
@@ -168,10 +174,13 @@ const serviceMenuItems = serviceCategories.map(({ id, label }) => ({ id, label }
 		align-items: center;
 		min-height: 44px;
 		text-decoration: none;
-		font-size: 1.45rem;
-		font-weight: 300;
-		letter-spacing: -0.055em;
-		line-height: 1;
+		line-height: 0;
+	}
+
+	.site-header__logo img {
+		display: block;
+		width: auto;
+		height: 52px;
 	}
 
 	.site-header__nav ul,
@@ -356,6 +365,10 @@ const serviceMenuItems = serviceCategories.map(({ id, label }) => ({ id, label }
 		.site-header__nav,
 		.site-header__actions {
 			display: none;
+		}
+
+		.site-header__logo img {
+			height: 44px;
 		}
 
 		.menu-toggle {

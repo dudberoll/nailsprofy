@@ -12,6 +12,8 @@ dev = ["pytest>=8.3,<9"]
 
 [project.scripts]
 nailsprofi-scrape = "nailsprofi_scraper.cli:main"
+nailsprofi-blog-import = "nailsprofi_scraper.blog_import:main"
+nailsprofi-wordpress-export = "nailsprofi_scraper.wordpress_export:main"
 
 [build-system]
 requires = ["hatchling"]

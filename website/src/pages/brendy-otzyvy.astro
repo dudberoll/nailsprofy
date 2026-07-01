@@ -1,0 +1,431 @@
+---
+import SiteHeader from "../components/SiteHeader.astro";
+import "../styles/global.css";
+
+const brands = [
+	["ARAVIA", "https://maandmi.ru/images/8362/aravia.webp"],
+	["BINACIL", "https://maandmi.ru/images/8362/binacil.webp"],
+	["Botanix", "https://maandmi.ru/images/8362/botanix.webp"],
+	["BRONSUN", "https://maandmi.ru/images/8362/bron.webp"],
+	["BrowXenna", "https://maandmi.ru/images/8362/browxenna.webp"],
+	["CHRISTINA FITZGERALD", "https://maandmi.ru/images/8362/Christina%20fitzgerald.webp"],
+	["davines", "https://maandmi.ru/images/8362/davines.webp"],
+	["Depilflax", "https://maandmi.ru/images/8362/depiflax.webp"],
+	["ESTEL", "https://maandmi.ru/images/8362/estel.webp"],
+	["i do", "https://maandmi.ru/images/8362/i%20do.webp"],
+	["IQ Beauty", "https://maandmi.ru/images/8362/iq%20beauty.webp"],
+	["ItalWax", "https://maandmi.ru/images/8362/italwax.webp"],
+	["KM", "https://maandmi.ru/images/8362/km.webp"],
+	["Lebel", "https://maandmi.ru/images/8362/lebel.webp"],
+	["Luxio", "https://maandmi.ru/images/8362/luxio.webp"],
+	["Lycon", "https://maandmi.ru/images/8362/lycon.webp"],
+	["Nashi Argan", "https://maandmi.ru/images/8362/nashi%20argain.webp"],
+	["P.Shine", "https://maandmi.ru/images/8362/p%20shine.webp"],
+	["RC", "https://maandmi.ru/images/8362/rc.webp"],
+	["SHIK", "https://maandmi.ru/images/8362/shik.webp"],
+	["Smart", "https://maandmi.ru/images/8362/Smart.webp"],
+	["Straderm", "https://maandmi.ru/images/8362/straderm.webp"],
+	["TOKIO INKARAMI", "https://maandmi.ru/images/8362/tokio%20inkarami-1.webp"],
+];
+
+const reviews = [
+	{
+		date: "12.06.2026",
+		name: "Анна",
+		rating: "5.0",
+		text: "Очень спокойная атмосфера и аккуратная работа. Маникюр держится отлично, мастер внимательно уточнила форму и оттенок.",
+	},
+	{
+		date: "04.06.2026",
+		name: "Мария",
+		rating: "5.0",
+		text: "Понравилось, что все по времени и без суеты. Администратор встретила тепло, кофе вкусный, результат ровно такой, как хотела.",
+	},
+	{
+		date: "29.05.2026",
+		name: "Екатерина",
+		rating: "4.9",
+		text: "Делала брови и уход. Цвет получился мягкий, без резких линий. Отдельно отмечу чистоту и приятную музыку в студии.",
+	},
+	{
+		date: "21.05.2026",
+		name: "Полина",
+		rating: "5.0",
+		text: "Была впервые, но ощущение как будто давно хожу. Все объяснили, помогли выбрать услугу, результат выглядит естественно.",
+	},
+	{
+		date: "18.05.2026",
+		name: "Ольга",
+		rating: "5.0",
+		text: "Записывалась на педикюр. Очень бережно, без дискомфорта, покрытие идеальное. Вернусь еще и попробую уход для волос.",
+	},
+	{
+		date: "10.05.2026",
+		name: "Софья",
+		rating: "4.9",
+		text: "Минималистично, красиво, мастера не торопятся и слышат пожелания. Самый приятный салон из тех, где я была в Москве.",
+	},
+];
+---
+
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<meta
+			name="description"
+			content="Бренды, отзывы, сертификаты и абонементы NailsProfi."
+		/>
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="ru_RU" />
+		<meta property="og:title" content="Бренды и отзывы — NailsProfi" />
+		<meta
+			property="og:description"
+			content="Бренды, отзывы, сертификаты и абонементы NailsProfi."
+		/>
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<title>Бренды и отзывы — NailsProfi</title>
+	</head>
+	<body>
+		<a class="skip-link" href="#main-content">Перейти к содержимому</a>
+		<SiteHeader />
+		<main class="transfer-page" id="main-content">
+			<section class="brands-standalone" aria-label="Бренды, на которых мы работаем">
+				<h1>Бренды, на которых мы работаем</h1>
+				<div class="brands-marquee" data-auto-scroll="1">
+					{[...brands, ...brands].map(([name, src]) => (
+						<span class="brand-logo" aria-label={name}>
+							<img src={src} alt="" loading="lazy" decoding="async" />
+						</span>
+					))}
+				</div>
+			</section>
+
+			<section class="reviews-standalone" aria-label="Отзывы клиентов">
+				<h2>Отзывы клиентов</h2>
+				<div class="reviews-marquee" data-auto-scroll="0.6">
+					{[...reviews, ...reviews].map((review) => (
+						<article class="review-card">
+							<div class="review-topline">
+								<strong>{review.rating}</strong>
+								<span>{review.date}</span>
+							</div>
+							<h3>{review.name}</h3>
+							<p>{review.text}</p>
+						</article>
+					))}
+				</div>
+			</section>
+
+			<section class="certificates-standalone" aria-label="Сертификаты и абонементы">
+				<div class="choice-grid">
+					<a class="photo-card certificate" href="/sertifikaty_abonementy#certificates">
+						<span>Сертификат</span>
+					</a>
+					<a class="photo-card abonement" href="/sertifikaty_abonementy#abonements">
+						<span>Абонемент</span>
+					</a>
+				</div>
+			</section>
+		</main>
+
+		<script>
+			document.querySelectorAll<HTMLElement>("[data-auto-scroll]").forEach((scroller) => {
+				let dragging = false;
+				let startX = 0;
+				let startLeft = 0;
+				const speed = Number(scroller.dataset.autoScroll ?? 1);
+
+				window.setInterval(() => {
+					if (dragging) return;
+					const halfway = scroller.scrollWidth / 2;
+					scroller.scrollLeft = scroller.scrollLeft >= halfway ? 0 : scroller.scrollLeft + speed;
+				}, 18);
+
+				scroller.addEventListener("pointerdown", (event) => {
+					dragging = true;
+					startX = event.clientX;
+					startLeft = scroller.scrollLeft;
+					scroller.classList.add("dragging");
+					scroller.setPointerCapture(event.pointerId);
+				});
+
+				scroller.addEventListener("pointermove", (event) => {
+					if (!dragging) return;
+					scroller.scrollLeft = startLeft - (event.clientX - startX);
+				});
+
+				const stop = () => {
+					dragging = false;
+					scroller.classList.remove("dragging");
+				};
+
+				scroller.addEventListener("pointerup", stop);
+				scroller.addEventListener("pointercancel", stop);
+			});
+		</script>
+	</body>
+</html>
+
+<style>
+	.transfer-page {
+		min-height: 100vh;
+		overflow: hidden;
+		background: #eeece9;
+		color: #2c2c2c;
+		font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	}
+
+	.brands-standalone {
+		width: 100%;
+		padding: 28px 0 92px;
+		overflow: hidden;
+	}
+
+	.brands-standalone h1 {
+		width: min(100% - 60px, 2000px);
+		margin: 0 auto;
+		color: #333131;
+		font-size: clamp(42px, 5vw, 72px);
+		font-weight: 300;
+		line-height: 1.08;
+		letter-spacing: 0;
+	}
+
+	.brands-marquee {
+		display: flex;
+		gap: 0;
+		margin-top: 120px;
+		overflow-x: auto;
+		overflow-y: hidden;
+		overscroll-behavior-x: contain;
+		padding: 8px 0;
+		scrollbar-width: none;
+		touch-action: pan-y;
+		user-select: none;
+		cursor: grab;
+	}
+
+	.brands-marquee::-webkit-scrollbar,
+	.reviews-marquee::-webkit-scrollbar {
+		display: none;
+	}
+
+	.brands-marquee.dragging,
+	.reviews-marquee.dragging {
+		cursor: grabbing;
+	}
+
+	.brand-logo {
+		position: relative;
+		display: grid;
+		flex: 0 0 203px;
+		height: 74px;
+		place-items: center;
+		transition: transform 180ms ease;
+		transform-origin: center;
+	}
+
+	.brands-marquee:not(.dragging) .brand-logo:hover {
+		z-index: 1;
+		transform: scale(1.1);
+	}
+
+	.brand-logo img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		filter: grayscale(1) contrast(1.08);
+	}
+
+	.reviews-standalone {
+		width: 100%;
+		padding: 28px 0 90px;
+		overflow: hidden;
+	}
+
+	.reviews-standalone h2 {
+		width: min(100% - 60px, 2000px);
+		margin: 0 auto;
+		color: #333131;
+		font-size: clamp(38px, 4vw, 60px);
+		font-weight: 300;
+		line-height: 1.08;
+		letter-spacing: 0;
+	}
+
+	.reviews-marquee {
+		display: flex;
+		gap: 16px;
+		margin-top: 34px;
+		overflow-x: auto;
+		overflow-y: hidden;
+		overscroll-behavior-x: contain;
+		padding: 0 30px 8px;
+		scrollbar-width: none;
+		touch-action: pan-y;
+		user-select: none;
+		cursor: grab;
+	}
+
+	.review-card {
+		display: flex;
+		flex: 0 0 calc((100vw - 108px) / 4);
+		min-height: 168px;
+		max-height: 188px;
+		flex-direction: column;
+		justify-content: space-between;
+		border-radius: 16px;
+		background: rgba(255, 255, 255, 0.68);
+		cursor: pointer;
+		padding: 18px 20px;
+		transition:
+			background 180ms ease,
+			box-shadow 180ms ease,
+			transform 180ms ease;
+	}
+
+	.review-card:hover {
+		background: rgba(255, 255, 255, 0.82);
+		box-shadow: 0 14px 32px rgba(38, 32, 27, 0.08);
+		transform: scale(1.025);
+	}
+
+	.review-topline {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		color: #6d6660;
+		font-size: 14px;
+	}
+
+	.review-topline strong {
+		color: #2e2b29;
+		font-size: 16px;
+		font-weight: 500;
+	}
+
+	.review-topline strong::before {
+		margin-right: 8px;
+		color: #e9c9dc;
+		font-size: 13px;
+		letter-spacing: 1px;
+		content: "★★★★★";
+	}
+
+	.review-card h3 {
+		margin: 18px 0 8px;
+		font-size: 22px;
+		font-weight: 400;
+		letter-spacing: 0;
+	}
+
+	.review-card p {
+		display: -webkit-box;
+		margin: 0;
+		overflow: hidden;
+		color: #47413d;
+		font-size: 15px;
+		line-height: 1.42;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 3;
+	}
+
+	.certificates-standalone {
+		width: min(100% - 60px, 1198px);
+		margin: 0 auto;
+		padding: 38px 0 90px;
+	}
+
+	.choice-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 24px;
+	}
+
+	.photo-card {
+		position: relative;
+		display: grid;
+		min-height: 527px;
+		overflow: hidden;
+		place-items: center;
+		border: 0;
+		border-radius: 22px;
+		background:
+			linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(0, 0, 0, 0.08)),
+			#b8b3ad;
+		color: white;
+		text-decoration: none;
+		cursor: pointer;
+	}
+
+	.photo-card::before {
+		position: absolute;
+		inset: 0;
+		background:
+			linear-gradient(90deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+			linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+		background-size: 42px 42px;
+		opacity: 0.22;
+		content: "";
+	}
+
+	.certificate {
+		background-color: #9c9b8f;
+	}
+
+	.abonement {
+		background-color: #a5aa97;
+	}
+
+	.photo-card span {
+		position: relative;
+		font-size: clamp(36px, 4vw, 54px);
+		font-weight: 300;
+		letter-spacing: 0;
+	}
+
+	@media (max-width: 900px) {
+		.brands-standalone {
+			padding-top: 34px;
+		}
+
+		.brands-standalone h1,
+		.reviews-standalone h2 {
+			width: min(100% - 32px, 1198px);
+			font-size: 38px;
+		}
+
+		.brands-marquee {
+			margin-top: 84px;
+		}
+
+		.brand-logo {
+			flex-basis: 176px;
+		}
+
+		.reviews-marquee {
+			padding: 0 16px 8px;
+		}
+
+		.review-card {
+			flex-basis: min(78vw, 320px);
+		}
+
+		.certificates-standalone {
+			width: min(100% - 32px, 1198px);
+		}
+
+		.choice-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.photo-card {
+			min-height: 340px;
+		}
+	}
+</style>

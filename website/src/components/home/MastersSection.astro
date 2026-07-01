@@ -1,8 +1,8 @@
 ---
 const masters = [
 	["Анна", "Ногтевой сервис, аккуратная форма и спокойная работа с деталями"],
-	["Мария", "Педикюр, уход за стопами и чистое покрытие без лишней графичности"],
-	["София", "Брови, мягкая коррекция и оттенок под естественные черты лица"],
+	["Оксана", "Педикюр, уход за стопами и чистое покрытие без лишней графичности"],
+	["Василиса", "Брови, мягкая коррекция и оттенок под естественные черты лица"],
 	["Екатерина", "Волосы, укладки и уход с учетом структуры и домашней рутины"],
 	["Дарья", "Маникюр, восстановление ногтей и сдержанные повседневные дизайны"],
 	["Полина", "Комплексные визиты и бережная координация нескольких услуг"],
@@ -15,8 +15,6 @@ const masters = [
 	</div>
 
 	<div class="masters-stage">
-		<div class="masters-branch" aria-hidden="true"><span></span><span></span></div>
-
 		<div class="masters-carousel" data-masters-carousel aria-label="Карточки мастеров">
 			{
 				masters.map(([title, text]) => (
@@ -48,7 +46,7 @@ const masters = [
 			if (!mastersCarousel || !card) return;
 
 			mastersCarousel.scrollBy({
-				left: (card.offsetWidth + 20) * Number(button.dataset.mastersAction),
+				left: (card.offsetWidth + 19) * Number(button.dataset.mastersAction),
 				behavior: "smooth",
 			});
 		});
@@ -56,72 +54,41 @@ const masters = [
 </script>
 
 <style>
+	.masters-section {
+		min-height: 601.539px;
+	}
+
+	.masters-section .section-heading h2 {
+		margin: 64.7px 0 0;
+		max-width: 1073px;
+		color: var(--color-text);
+		font-size: 52.9px;
+		font-weight: 400;
+		line-height: 51.9px;
+		letter-spacing: -2.9px;
+	}
+
 	.masters-stage {
 		position: relative;
-		min-height: clamp(300px, 30vw, 460px);
-		margin-top: clamp(1.5rem, 3vw, 2.75rem);
+		height: 283px;
+		margin-top: 158px;
 		overflow: hidden;
-		border-radius: var(--radius-hero);
+		border-radius: 29.4px;
 		background:
-			radial-gradient(circle at 48% 10%, rgb(214 156 125 / 30%), transparent 18%),
-			radial-gradient(circle at 64% 72%, rgb(116 131 82 / 18%), transparent 22%),
-			linear-gradient(115deg, #fbfaf8 0%, #f0ebe6 55%, #f8f5f0 100%);
-		box-shadow: inset 0 1px 0 rgb(255 255 255 / 70%);
-	}
-
-	.masters-branch {
-		position: absolute;
-		inset: 0;
-		pointer-events: none;
-		opacity: 0.72;
-	}
-
-	.masters-branch::before {
-		position: absolute;
-		top: -12%;
-		left: 47%;
-		width: 34px;
-		height: 92%;
-		border-radius: 999px;
-		background: linear-gradient(180deg, #9f634b, #6f4b37 56%, #3e5f38);
-		content: "";
-		transform: rotate(-14deg);
-	}
-
-	.masters-branch span {
-		position: absolute;
-		display: block;
-		border-radius: 999px;
-		background: linear-gradient(90deg, #9c5f49, #df9b7f 45%, #805640);
-	}
-
-	.masters-branch span:first-child {
-		top: 22%;
-		left: 39%;
-		width: 22%;
-		height: 28px;
-		filter: blur(7px);
-		transform: rotate(-18deg);
-	}
-
-	.masters-branch span:last-child {
-		top: 56%;
-		left: 48%;
-		width: 24%;
-		height: 22px;
-		background: linear-gradient(90deg, #345934, #7c8a61);
-		transform: rotate(48deg);
+			radial-gradient(ellipse at 28% 0%, rgb(234 208 220 / 86%), transparent 36%),
+			radial-gradient(ellipse at 69% 0%, rgb(234 208 220 / 74%), transparent 40%),
+			linear-gradient(180deg, #fffdf9, #f7f2ed);
 	}
 
 	.masters-carousel {
 		position: relative;
-		z-index: 1;
 		display: flex;
-		gap: clamp(0.75rem, 1.4vw, 1.25rem);
+		gap: 19px;
+		height: 100%;
 		overflow-x: auto;
-		padding: clamp(1rem, 2vw, 1.75rem) clamp(1.25rem, 6vw, 5rem) 5.5rem;
-		scroll-snap-type: x mandatory;
+		padding: 19px 43px 80px;
 		scrollbar-width: none;
+		-webkit-overflow-scrolling: touch;
 	}
 
 	.masters-carousel::-webkit-scrollbar {
@@ -129,86 +96,90 @@ const masters = [
 	}
 
 	.master-card {
-		display: grid;
-		align-content: start;
-		flex: 0 0 calc((100% - 2.5rem) / 2.72);
-		gap: clamp(1rem, 1.6vw, 1.35rem);
-		min-height: clamp(190px, 18vw, 280px);
-		padding: clamp(1.1rem, 1.8vw, 1.75rem);
-		border: 1px solid rgb(255 255 255 / 46%);
-		border-radius: clamp(1.15rem, 1.6vw, 1.75rem);
-		background: rgb(255 255 255 / 32%);
-		box-shadow:
-			inset 0 1px 0 rgb(255 255 255 / 50%),
-			0 20px 60px rgb(72 57 45 / 7%);
-		scroll-snap-align: center;
-		backdrop-filter: blur(22px) saturate(112%);
+		position: relative;
+		flex: 0 0 442px;
+		align-self: start;
+		min-height: 174px;
+		padding: 46px 64px 24px;
+		border: 1px solid rgb(255 255 255 / 52%);
+		border-radius: 14.7px;
+		background: rgb(255 253 249 / 58%);
+		box-shadow: 0 18px 55px rgb(70 53 45 / 8%);
 	}
 
 	.master-card__photo {
-		width: clamp(5.5rem, 7vw, 7.25rem);
-		aspect-ratio: 1;
-		border: 1px solid rgb(255 255 255 / 58%);
+		position: absolute;
+		top: 20px;
+		left: 64px;
+		width: 70px;
+		height: 70px;
 		border-radius: 999px;
 		background:
-			linear-gradient(145deg, rgb(255 255 255 / 54%), rgb(255 255 255 / 18%)),
-			radial-gradient(circle at 32% 26%, rgb(201 140 114 / 28%), transparent 46%);
+			linear-gradient(145deg, rgb(255 255 255 / 66%), rgb(255 255 255 / 18%)),
+			#d8d2cb;
+		transform: translateY(-50%);
 	}
 
 	.master-card h3 {
 		margin: 0;
-		font-size: clamp(1.4rem, 2vw, 2.25rem);
+		color: var(--color-text);
+		font-size: 29.4px;
 		font-weight: 400;
-		letter-spacing: -0.055em;
+		line-height: 1.2;
+		letter-spacing: -1.6px;
 	}
 
 	.master-card p {
-		max-width: 24ch;
-		margin: 0.8rem 0 0;
-		color: rgb(23 25 22 / 76%);
-		font-size: clamp(0.82rem, 1vw, 1rem);
-		line-height: 1.15;
-		letter-spacing: -0.035em;
+		max-width: 223px;
+		margin: 14px 0 0;
+		color: rgb(23 25 22 / 80%);
+		font-size: 14.7px;
+		line-height: 16.9px;
+		letter-spacing: -0.5px;
 	}
 
 	.masters-controls {
 		position: absolute;
-		right: clamp(1rem, 2vw, 1.75rem);
-		bottom: clamp(1rem, 2vw, 1.75rem);
-		z-index: 2;
+		right: 55px;
+		bottom: 26px;
 		display: flex;
-		gap: 0.55rem;
+		gap: 18px;
 	}
 
 	.masters-controls button {
-		width: 42px;
-		height: 42px;
+		width: 31px;
+		height: 31px;
 		border: 1px solid rgb(23 25 22 / 14%);
 		border-radius: 999px;
-		background: rgb(255 255 255 / 30%);
+		background: rgb(255 253 249 / 68%);
 		color: rgb(23 25 22 / 78%);
 		cursor: pointer;
-		backdrop-filter: blur(18px) saturate(112%);
 	}
 
-	@media (max-width: 980px) {
-		.master-card {
-			flex-basis: calc((100% - 1.25rem) / 2.25);
-		}
-	}
-
-	@media (max-width: 640px) {
-		.masters-stage {
+	@media (max-width: 1119px) {
+		.masters-section {
 			min-height: auto;
 		}
 
+		.masters-section .section-heading h2 {
+			margin-top: 3rem;
+			font-size: clamp(2.3rem, 7vw, 4rem);
+			line-height: 1.05;
+			letter-spacing: 0;
+		}
+
+		.masters-stage {
+			height: auto;
+			margin-top: 2rem;
+		}
+
 		.masters-carousel {
-			padding-inline: 1rem;
+			padding: 2rem 1rem 5rem;
 		}
 
 		.master-card {
-			flex-basis: 82%;
-			min-height: 160px;
+			flex-basis: 320px;
+			padding-inline: 1.5rem;
 		}
 	}
 </style>
